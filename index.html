@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riffmap</title>
+<meta name="claude:search" content="Riffmap is a pocket songwriting studio for the phone, a sketchpad sequencer like a small GarageBand. You play a touch guitar neck, bass or piano, build song sections from chords, program drums, record riffs over a loop, write lyrics, and export MIDI or audio. Dark slate or pale interface with a wooden fretboard and coloured note names.">
+<meta name="description" content="A free pocket songwriting studio: play guitar, bass and piano on your phone, build songs from chords and beats, export MIDI.">
+<meta name="theme-color" content="#151c22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Riffmap">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="songBtn" class="song" data-act="songs" aria-haspopup="dialog"><b id="songName">Riffmap</b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+  <button id="keyBtn" class="chip" data-act="key" aria-label="Key"></button>
+  <button id="bpmBtn" class="chip" data-act="tempo" aria-label="Tempo"></button>
+  <button id="undoBtn" class="icon" data-act="undo" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 010 10h-3"/></svg></button>
+</header>
+<nav id="strip" class="strip" aria-label="Sections"></nav>
+<main id="main"><p class="hint">Loading Riffmap…</p></main>
+<div id="status" class="status" role="status"></div>
+<div class="transport">
+  <button id="recBtn" class="rec" data-act="rec" aria-label="Record"><i></i></button>
+  <button id="playBtn" class="play" data-act="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M7 4l13 8-13 8z"/></svg></button>
+  <div class="pos"><b id="posText">1.1</b><span id="posBar"><i></i></span></div>
+  <button id="modeBtn" class="chip" data-act="mode"></button>
+  <button id="clickBtn" class="icon" data-act="click" aria-label="Metronome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l4 18H5zM12 15l6-9M7 15h10"/></svg></button>
+  <button class="icon" data-act="mix" aria-label="Mixer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18M12 3v18M18 3v18M3.500 15h5M9.500 8h5M15.500 13h5"/></svg></button>
+</div>
+<div id="tabs" class="tabs" role="tablist">
+  <button role="tab" data-tab="chords">Chords</button><button role="tab" data-tab="play">Play</button><button role="tab" data-tab="beat">Beat</button><button role="tab" data-tab="words">Words</button>
+</div>
+<dialog id="sheet"><div id="sheetBody"></div></dialog>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
